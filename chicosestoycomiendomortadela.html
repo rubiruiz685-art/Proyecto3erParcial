@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tu cuenta</title>
+    <link rel="icon" href="assets/favicon.ico">
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <link href="css/pizzeria.css" rel="stylesheet">
+</head>
+<body id="page-top" class="fondo">
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-shrink" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="iniciopizza.html">Pizzería Lunny</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Menú">
+                Menú <i class="fas fa-bars ms-1"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="iniciopizza.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Menú</a></li>
+                    <li class="nav-item"><a class="nav-link" href="formulariopizzapizza.html">Reseña</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main class="container pagina text-center">
+        <h1 class="msg mb-4">¡Esta es tu cuenta!</h1>
+        <table class="table table-bordered bg-white mx-auto" style="max-width: 600px;">
+            <thead class="table-warning">
+                <tr><th>Cantidad</th><th>Producto</th><th>Precio</th></tr>
+            </thead>
+            <tbody id="cuenta">
+                <tr id="fila-pepperoni" style="display: none;">
+                    <td id="cantidad-pepperoni"></td>
+                    <td>Pepperoni</td>
+                    <td id="precio-pepperoni"></td>
+                </tr>
+                <tr id="fila-hawaiana" style="display: none;">
+                    <td id="cantidad-hawaiana"></td>
+                    <td>Hawaiana</td>
+                    <td id="precio-hawaiana"></td>
+                </tr>
+                <tr id="fila-champinones" style="display: none;">
+                    <td id="cantidad-champinones"></td>
+                    <td>Champiñones</td>
+                    <td id="precio-champinones"></td>
+                </tr>
+                <tr id="fila-mexicana" style="display: none;">
+                    <td id="cantidad-mexicana"></td>
+                    <td>Mexicana</td>
+                    <td id="precio-mexicana"></td>
+                </tr>
+                <tr id="fila-gourmet" style="display: none;">
+                    <td id="cantidad-gourmet"></td>
+                    <td>Gourmet</td>
+                    <td id="precio-gourmet"></td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr class="fila-total">
+                    <td colspan="2">Total a pagar:</td>
+                    <td>$<span id="total">0</span></td>
+                </tr>
+            </tfoot>
+        </table>
+        <div class="mt-4">
+            <a class="btn btn-danger btn-xl text-uppercase" href="cancelarPonchoorden.html">Cancelar</a>
+            <button class="btn btn-success btn-xl text-uppercase" id="btn-pagar">Pagar</button>
+        </div>
+        <p class="msg fs-2 mt-4" id="mensaje"></p>
+    </main>
+    <footer class="py-4 text-center bg-dark text-white small">Grupo 305 · Poncho Saurios Corporation</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+        const datos = new URLSearchParams(window.location.search);
+
+        const cantPepperoni = Number(datos.get("pepperoni"));
+        const cantHawaiana = Number(datos.get("hawaiana"));
+        const cantChampinones = Number(datos.get("champinones"));
+        const cantMexicana = Number(datos.get("mexicana"));
+        const cantGourmet = Number(datos.get("gourmet"));
+
+        const precioPepperoni = 120;
+        const precioHawaiana = 130;
+        const precioChampinones = 150;
+        const precioMexicana = 250;
+        const precioGourmet = 299;
+
+        if (cantPepperoni > 0) {
+            document.getElementById("fila-pepperoni").style.display = "table-row";
+            document.getElementById("cantidad-pepperoni").textContent = cantPepperoni;
+            document.getElementById("precio-pepperoni").textContent = "$" + cantPepperoni * precioPepperoni;
+        }
+
+        if (cantHawaiana > 0) {
+            document.getElementById("fila-hawaiana").style.display = "table-row";
+            document.getElementById("cantidad-hawaiana").textContent = cantHawaiana;
+            document.getElementById("precio-hawaiana").textContent = "$" + cantHawaiana * precioHawaiana;
+        }
+
+        if (cantChampinones > 0) {
+            document.getElementById("fila-champinones").style.display = "table-row";
+            document.getElementById("cantidad-champinones").textContent = cantChampinones;
+            document.getElementById("precio-champinones").textContent = "$" + cantChampinones * precioChampinones;
+        }
+
+        if (cantMexicana > 0) {
+            document.getElementById("fila-mexicana").style.display = "table-row";
+            document.getElementById("cantidad-mexicana").textContent = cantMexicana;
+            document.getElementById("precio-mexicana").textContent = "$" + cantMexicana * precioMexicana;
+        }
+
+        if (cantGourmet > 0) {
+            document.getElementById("fila-gourmet").style.display = "table-row";
+            document.getElementById("cantidad-gourmet").textContent = cantGourmet;
+            document.getElementById("precio-gourmet").textContent = "$" + cantGourmet * precioGourmet;
+        }
+
+        const total = cantPepperoni * precioPepperoni +
+                      cantHawaiana * precioHawaiana +
+                      cantChampinones * precioChampinones +
+                      cantMexicana * precioMexicana +
+                      cantGourmet * precioGourmet;
+
+        document.getElementById("total").textContent = total;
+
+       const botonPagar = document.getElementById("btn-pagar");
+
+botonPagar.addEventListener("click", function() {
+
+    if (total === 0) {
+        document.getElementById("mensaje").textContent = "No tienes pizzas en tu cuenta";
+    } else {
+        document.getElementById("mensaje").textContent = "¡Compra exitosa!";
+
+        window.location.href = "paginafinaldelapizzeria.html";
+    }
+
+});
+
+    </script>
+    <img src="img/freddy.gif" class="gif-esquina" alt="gif">
+</body>
+</html>

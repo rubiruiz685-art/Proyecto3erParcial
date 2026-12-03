@@ -1,0 +1,12 @@
+/* Ajustes de la pizzería sobre la plantilla Agency */
+header.masthead { background-image: url("../img/fnaf.jpg"); }
+body.fondo { background: url("../img/fnaf.jpg") center / cover fixed; }
+body.fondo-formu { background: url("../img/fondoformu.jpg") center / cover fixed; }
+.pagina { padding-top: 7rem; padding-bottom: 3rem; }
+.pizza { cursor: pointer; transition: transform .15s; }
+.pizza:hover { transform: scale(1.03); }
+.pizza img { height: 170px; object-fit: cover; }
+.precio { font-weight: 700; color: #dc3545; }
+.msg { color: #fff; font-family: cursive; text-shadow: 2px 2px 3px #000; }
+.gif-esquina { width: 120px; height: 120px; }
+.fila-total td { font-weight: 700; font-size: 1.2rem; background-color: #ffc800; }

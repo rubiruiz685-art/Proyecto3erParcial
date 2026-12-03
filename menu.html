@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Menú de la pizzería</title>
+    <link rel="icon" href="assets/favicon.ico">
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <link href="css/pizzeria.css" rel="stylesheet">
+</head>
+<body id="page-top" class="">
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-shrink" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="iniciopizza.html">Pizzería Lunny</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Menú">
+                Menú <i class="fas fa-bars ms-1"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="iniciopizza.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Menú</a></li>
+                    <li class="nav-item"><a class="nav-link" href="formulariopizzapizza.html">Reseña</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main class="container pagina">
+        <div class="row">
+            <aside class="col-lg-3 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Pizzas seleccionadas:</h5>
+                        <p id="seleccionados"></p>
+                    </div>
+                </div>
+            </aside>
+            <section class="col-lg-9">
+                <div class="row text-center">
+                <div class="col-md-6 col-xl-4 mb-4">
+                    <div class="card pizza h-100 bg-warning" id="pepperoni">
+                        <img src="img/pizzadepeperoni.jpg" class="card-img-top" alt="Pizza Pepperoni">
+                        <div class="card-body">
+                            <h5 class="card-title">Pepperoni</h5>
+                            <p>Queso mozzarella y pepperoni</p>
+                            <p class="precio">$120</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4 mb-4">
+                    <div class="card pizza h-100 bg-warning" id="hawaiana">
+                        <img src="img/pizzahawai.jpg" class="card-img-top" alt="Pizza Hawaiana">
+                        <div class="card-body">
+                            <h5 class="card-title">Hawaiana</h5>
+                            <p>Jamón y piña</p>
+                            <p class="precio">$130</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4 mb-4">
+                    <div class="card pizza h-100 bg-warning" id="champinones">
+                        <img src="img/pizzadecham.jpg" class="card-img-top" alt="Pizza Champiñones">
+                        <div class="card-body">
+                            <h5 class="card-title">Champiñones</h5>
+                            <p>Champiñones, queso mozzarella y especias</p>
+                            <p class="precio">$150</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4 mb-4">
+                    <div class="card pizza h-100 bg-warning" id="mexicana">
+                        <img src="img/pizza-mexican.jpg" class="card-img-top" alt="Pizza Mexicana">
+                        <div class="card-body">
+                            <h5 class="card-title">Mexicana</h5>
+                            <p>Salsa especial, queso mozzarella, chile, carnes frías, especias y elote</p>
+                            <p class="precio">$250</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4 mb-4">
+                    <div class="card pizza h-100 bg-warning" id="gourmet">
+                        <img src="img/gur.jpg" class="card-img-top" alt="Pizza Gourmet">
+                        <div class="card-body">
+                            <h5 class="card-title">Gourmet</h5>
+                            <p>Jamón serrano, queso crema, chipotle y espinacas</p>
+                            <p class="precio">$299</p>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </section>
+        </div>
+        <div class="text-center mt-4">
+            <h2>Pizzas seleccionadas:</h2>
+            <p id="contador" class="fs-3">0</p>
+            <a class="btn btn-danger btn-xl text-uppercase" href="cancelarPonchoorden.html">Cancelar</a>
+            <button class="btn btn-success btn-xl text-uppercase" id="btn-siguiente">Siguiente</button>
+            <p class="fs-4 fw-bold mt-3" id="mensaje"></p>
+        </div>
+    </main>
+    <footer class="py-4 text-center bg-dark text-white small">Grupo 305 · Poncho Saurios Corporation</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+        const cantidades = {
+            pepperoni: 0,
+            hawaiana: 0,
+            champinones: 0,
+            mexicana: 0,
+            gourmet: 0
+        };
+
+        const pepperoni = document.getElementById("pepperoni");
+
+        pepperoni.addEventListener("click", function() {
+
+            cantidades.pepperoni++;
+
+            document.getElementById("seleccionados").textContent += "Pepperoni - $120 | ";
+
+            document.getElementById("contador").textContent =
+                Number(document.getElementById("contador").textContent) + 1;
+
+        });
+
+        const hawaiana = document.getElementById("hawaiana");
+
+        hawaiana.addEventListener("click", function() {
+
+            cantidades.hawaiana++;
+
+            document.getElementById("seleccionados").textContent += "Hawaiana - $130 | ";
+
+            document.getElementById("contador").textContent =
+                Number(document.getElementById("contador").textContent) + 1;
+
+        });
+
+        const champinones = document.getElementById("champinones");
+
+        champinones.addEventListener("click", function() {
+
+            cantidades.champinones++;
+
+            document.getElementById("seleccionados").textContent += "Champiñones - $150 | ";
+
+            document.getElementById("contador").textContent =
+                Number(document.getElementById("contador").textContent) + 1;
+
+        });
+
+        const mexicana = document.getElementById("mexicana");
+
+        mexicana.addEventListener("click", function() {
+
+            cantidades.mexicana++;
+
+            document.getElementById("seleccionados").textContent += "Mexicana - $250 | ";
+
+            document.getElementById("contador").textContent =
+                Number(document.getElementById("contador").textContent) + 1;
+
+        });
+
+        const gourmet = document.getElementById("gourmet");
+
+        gourmet.addEventListener("click", function() {
+
+            cantidades.gourmet++;
+
+            document.getElementById("seleccionados").textContent += "Gourmet - $299 | ";
+
+            document.getElementById("contador").textContent =
+                Number(document.getElementById("contador").textContent) + 1;
+
+        });
+
+        const botonSiguiente = document.getElementById("btn-siguiente");
+
+        botonSiguiente.addEventListener("click", function() {
+
+            const contador = Number(document.getElementById("contador").textContent);
+
+            if (contador === 0) {
+
+                document.getElementById("mensaje").textContent = "Elige al menos una pizza";
+
+            } else {
+
+                window.location.href = "chicosestoycomiendomortadela.html" +
+                    "?pepperoni=" + cantidades.pepperoni +
+                    "&hawaiana=" + cantidades.hawaiana +
+                    "&champinones=" + cantidades.champinones +
+                    "&mexicana=" + cantidades.mexicana +
+                    "&gourmet=" + cantidades.gourmet;
+
+            }
+
+        });
+
+    </script>
+    <img src="img/freddy.gif" class="gif-esquina" alt="gif">
+</body>
+</html>
