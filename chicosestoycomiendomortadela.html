@@ -10,7 +10,89 @@
     <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet">
     <link href="css/styles.css" rel="stylesheet">
     <link href="css/pizzeria.css" rel="stylesheet">
+
+    <style>
+        .ticket {
+            display: none;
+            background-color: white;
+            color: black;
+            width: 350px;
+            max-width: 95%;
+            margin: 30px auto;
+            padding: 25px;
+            border: none
+            border-radius: 5px;
+            font-family: monospace;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .ticket h2 {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .ticket p {
+            font-size: 14px;
+        }
+
+        .ticket table {
+            width: 100%;
+            font-size: 13px;
+            margin-top: 15px;
+            border-collapse: collapse;
+        }
+
+        .ticket th, .ticket td {
+            padding: 8px 3px;
+            border-bottom: 1px dashed #999;
+            text-align: center;
+        }
+
+        .ticket-total {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+            border-top: 2px dashed black;
+            padding-top: 15px;
+        }
+
+        .ticket-final {
+            font-size: 13px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .ticket-linea {
+            border-top: 1px dashed #555;
+            margin: 15px 0;
+        }
+
+        .ticket .codigo-barras {
+            width: 220px;
+            height: 65px;
+            object-fit: contain;
+            margin-top: 10px;
+        }
+
+        .btn-final {
+            display: inline-block;
+            margin-top: 20px;
+            background-color: #198754;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn-final:hover {
+            background-color: #146c43;
+            color: white;
+        }
+    </style>
 </head>
+
 <body id="page-top" class="fondo">
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-shrink" id="mainNav">
         <div class="container">
@@ -27,8 +109,10 @@
             </div>
         </div>
     </nav>
+
     <main class="container pagina text-center">
         <h1 class="msg mb-4">¡Esta es tu cuenta!</h1>
+
         <table class="table table-bordered bg-white mx-auto" style="max-width: 600px;">
             <thead class="table-warning">
                 <tr><th>Cantidad</th><th>Producto</th><th>Precio</th></tr>
@@ -67,14 +151,73 @@
                 </tr>
             </tfoot>
         </table>
+
         <div class="mt-4">
             <a class="btn btn-danger btn-xl text-uppercase" href="cancelarPonchoorden.html">Cancelar</a>
             <button class="btn btn-success btn-xl text-uppercase" id="btn-pagar">Pagar</button>
         </div>
+
         <p class="msg fs-2 mt-4" id="mensaje"></p>
+
+        <div class="ticket" id="ticket">
+
+            <h2>PIZZERÍA LUNNY</h2>
+
+            <p>¡Gracias por tu compra!</p>
+
+            <div class="ticket-linea"></div>
+
+            <p><strong>COMPROBANTE DE COMPRA</strong></p>
+
+            <p>Detalle de tu pedido</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cant.</th>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                    </tr>
+                </thead>
+
+                <tbody id="detalle-ticket">
+                </tbody>
+            </table>
+
+            <div class="ticket-total">
+                TOTAL A PAGAR: $<span id="total-ticket">0</span>
+            </div>
+
+            <div class="ticket-linea"></div>
+
+            <p class="ticket-final">
+                ¡GRACIAS POR PREFERIRNOS!
+            </p>
+
+            <p>Vuelve pronto</p>
+
+            <p>PIZZERÍA LUNNY</p>
+
+            <div class="ticket-linea"></div>
+
+            <p>Escanea tu codigo</p>
+
+            <img src="D:/Proyecto_poncho_saurios_fusionado/Proyecto_poncho_saurios_fusionado/img/ticket.png" class="codigo-barras" alt="Código de barras">
+
+            <br>
+
+            <a href="paginafinaldelapizzeria.html" class="btn-final">
+                Finalizar compra
+            </a>
+
+        </div>
+
     </main>
+
     <footer class="py-4 text-center bg-dark text-white small">Grupo 305 · Poncho Saurios Corporation</footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
     <script>
 
         const datos = new URLSearchParams(window.location.search);
@@ -129,21 +272,53 @@
 
         document.getElementById("total").textContent = total;
 
-       const botonPagar = document.getElementById("btn-pagar");
+        const botonPagar = document.getElementById("btn-pagar");
 
-botonPagar.addEventListener("click", function() {
+        botonPagar.addEventListener("click", function() {
 
-    if (total === 0) {
-        document.getElementById("mensaje").textContent = "No tienes pizzas en tu cuenta";
-    } else {
-        document.getElementById("mensaje").textContent = "¡Compra exitosa!";
+            if (total === 0) {
+                document.getElementById("mensaje").textContent = "No tienes pizzas en tu cuenta";
+            } else {
 
-        window.location.href = "paginafinaldelapizzeria.html";
-    }
+                document.getElementById("mensaje").textContent = "¡Compra exitosa!";
 
-});
+
+                let detalle = "";
+
+                if (cantPepperoni > 0) {
+                    detalle += "<tr><td>" + cantPepperoni + "</td><td>Pepperoni</td><td>$" + (cantPepperoni * precioPepperoni) + "</td></tr>";
+                }
+
+                if (cantHawaiana > 0) {
+                    detalle += "<tr><td>" + cantHawaiana + "</td><td>Hawaiana</td><td>$" + (cantHawaiana * precioHawaiana) + "</td></tr>";
+                }
+
+                if (cantChampinones > 0) {
+                    detalle += "<tr><td>" + cantChampinones + "</td><td>Champiñones</td><td>$" + (cantChampinones * precioChampinones) + "</td></tr>";
+                }
+
+                if (cantMexicana > 0) {
+                    detalle += "<tr><td>" + cantMexicana + "</td><td>Mexicana</td><td>$" + (cantMexicana * precioMexicana) + "</td></tr>";
+                }
+
+                if (cantGourmet > 0) {
+                    detalle += "<tr><td>" + cantGourmet + "</td><td>Gourmet</td><td>$" + (cantGourmet * precioGourmet) + "</td></tr>";
+                }
+
+                document.getElementById("detalle-ticket").innerHTML = detalle;
+
+                document.getElementById("total-ticket").textContent = total;
+
+
+                document.getElementById("ticket").style.display = "block";
+
+            }
+
+        });
 
     </script>
+
     <img src="img/freddy.gif" class="gif-esquina" alt="gif">
+
 </body>
 </html>
